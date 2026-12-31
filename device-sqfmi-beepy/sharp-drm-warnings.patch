@@ -1,4 +1,4 @@
-diff --git a/sharp-drm-driver/src/drm_iface.c b/sharp-drm-driver/src/drm_iface.c
+diff --git a/src/drm_iface.c b/src/drm_iface.c
 index 239f7d0..5b70c32 100644
 --- a/sharp-drm-driver/src/drm_iface.c
 +++ b/sharp-drm-driver/src/drm_iface.c
