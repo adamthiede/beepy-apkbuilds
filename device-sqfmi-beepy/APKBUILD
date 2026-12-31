@@ -3,7 +3,7 @@
 pkgname=device-sqfmi-beepy
 pkgdesc="SQFMI Beepy"
 pkgver=6
-pkgrel=0
+pkgrel=1
 
 _kbdmodname=beepy-kbd
 _kbdmodver=2.11
@@ -99,7 +99,7 @@ package() {
 	install -Dm644 "$srcdir"/beepykeymap "$pkgdir"/usr/share/beepykeymap
 
 	# install keyboard files
-	install -Dm644 "$_kbddir"/beepy-kbd.map "$pkgdir"/usr/share/kbd/keymaps/beepy-kbd.map
+	#install -Dm644 "$_kbddir"/beepy-kbd.map "$pkgdir"/usr/share/kbd/keymaps/beepy-kbd.map
 	install -Dm644 "$_kbddir"/beepy-kbd.dtbo "$pkgdir"/boot/overlays/beepy-kbd.dtbo
 
 	local kbddestdir="$pkgdir/usr/src/$_kbdmodname"
