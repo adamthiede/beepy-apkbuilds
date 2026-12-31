@@ -28,9 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Switch back to regular sudo
         run: sudo apt-get -qq -y install sudo && sudo update-alternatives --set sudo /usr/bin/sudo.ws
@@ -66,11 +66,12 @@ jobs:
           done
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           # Upload entire repository
-          path: '/home/runner/rootfs/alpine-latest-aarch64/home/runner/packages'
+          path: '/home/runner/packages'
+          #path: '/home/runner/rootfs/alpine-latest-aarch64/home/runner/packages'
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
