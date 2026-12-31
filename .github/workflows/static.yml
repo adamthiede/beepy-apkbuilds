@@ -32,6 +32,8 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Switch back to regular sudo
+        run: sudo apt-get -qq -y install sudo && sudo update-alternatives --set sudo /usr/bin/sudo.ws
       - name: setup alpine
         uses: jirutka/setup-alpine@v1
         with:
