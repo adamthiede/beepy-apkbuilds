@@ -65,12 +65,13 @@ jobs:
             cd ..
           done
 
+      - name: Inspect directory
+        run: ls -alh /home/runner/ && ls -ah /home/runner/rootfs/ && ls -alh /home/runner/rootfs/*/home/runner/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           # Upload entire repository
-          path: '/home/runner/packages'
-          #path: '/home/runner/rootfs/alpine-latest-aarch64/home/runner/packages'
+          path: '/home/runner/rootfs/alpine-latest-aarch64/home/runner/packages'
 
       - name: Deploy to GitHub Pages
         id: deployment
