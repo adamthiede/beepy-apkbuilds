@@ -51,13 +51,15 @@ jobs:
 
       - name: Build
         shell: alpine.sh {0}
+        env:
+          REPODEST: ${{ github.workspace }}/packages
         run: |
           id
-          mkdir -p ~/.abuild
+          mkdir -p ~/.abuild "$REPODEST"
           cp abuild.rsa.pub ~/.abuild
           doas cp abuild.rsa.pub /etc/apk/keys/
           echo "${{ secrets.ABUILDKEY_B64 }}" | base64 -d > ~/.abuild/abuild.rsa
-          echo 'PACKAGER_PRIVKEY="/home/runner/.abuild/abuild.rsa"' > ~/.abuild/abuild.conf
+          printf '%s\n' 'PACKAGER_PRIVKEY="/home/runner/.abuild/abuild.rsa"' "REPODEST=\"$REPODEST\"" > ~/.abuild/abuild.conf
           for bld in device-sqfmi-beepy; do
             echo "building $bld"
             cd $bld
@@ -65,13 +67,10 @@ jobs:
             cd ..
           done
 
-      - name: Inspect directory
-        run: ls -alh /home/runner/ && ls -ah /home/runner/rootfs/ && ls -alh /home/runner/rootfs/*/home/runner/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
-          path: '/home/runner/rootfs/alpine-latest-aarch64/home/runner/packages'
+          path: ${{ github.workspace }}/packages
 
       - name: Deploy to GitHub Pages
         id: deployment
