@@ -2,7 +2,7 @@
 # Maintainer: Adam Thiede <me@adamthiede.com>
 pkgname=device-sqfmi-beepy
 pkgdesc="SQFMI Beepy"
-pkgver=5
+pkgver=6
 pkgrel=0
 
 _kbdmodname=beepy-kbd
@@ -36,6 +36,7 @@ source="
 	sharp-drm-warnings.patch
 	symbol-overlay.patch
 	tmux.conf
+	beepykeymap
 "
 subpackages="$pkgname-overlay $pkgname-modules $pkgname-openrc"
 
@@ -95,6 +96,7 @@ build() {
 package() {
 	install -Dm644 "$srcdir"/usercfg.txt "$pkgdir"/boot/usercfg.txt
 	install -Dm644 "$srcdir"/tmux.conf "$pkgdir"/etc/tmux.conf
+	install -Dm644 "$srcdir"/beepykeymap "$pkgdir"/usr/share/beepykeymap
 
 	# install keyboard files
 	install -Dm644 "$_kbddir"/beepy-kbd.map "$pkgdir"/usr/share/kbd/keymaps/beepy-kbd.map
@@ -143,4 +145,5 @@ e04f5abcac0399a6cdc0c1eaddac31c5541cb72eac6b00cae4595a88bad6742e0d7c391a1b9f6b55
 817ca7fae650b406f239d1c5807fa7402e9aa7fb7d570f45c60969f8d84b02e746e4b3a581d27cde340a0af703782a67bd7cd79c9822a7103306d0b8aa9b2b90  sharp-drm-warnings.patch
 e503efb35d24b260560122ea167bd3866f6c41dbcfb5db010adbde4153d9531307d0c2552adac1b6bcc770cf80e0be6162c55c942364ff8fdb325baeb201ad07  symbol-overlay.patch
 d9a83fe1a77dfe823507d3b7e227d947478262a2c85c9a494a38d04b96e63239b3e27e72259d89c56243963b28e6401c55c2d43f253790540e145027d209eeb3  tmux.conf
+eaaca90720e0bea2d0f3b2fc9e3d4b4a3dd4079e6687a40efc42394c6fa6c670c0400677a84a017492f64bd383c91beb9e661951f8d8223f5dcea23a86af8f5b  beepykeymap
 "
