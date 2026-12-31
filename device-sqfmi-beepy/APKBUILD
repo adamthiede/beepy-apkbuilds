@@ -124,7 +124,7 @@ modules() {
 
 overlay() {
 	install_if="$pkgname=$pkgver-r$pkgrel"
-	amove usr/sbin/symbol-overlay
+	amove usr/bin/symbol-overlay
 }
 
 openrc() {
